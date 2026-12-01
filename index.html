@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Football Games Kit Converter by Kits PLS Argentina</title>
+
+  <!-- Evita parpadeo al cargar tema guardado -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("kit_converter_theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              gold: "var(--brand-gold)",
+              blue: "var(--brand-blue)",
+              sky: "var(--brand-sky)"
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root,
+    [data-theme="dark"] {
+      --brand-gold: #f5b727;
+      --brand-blue: #1d4ed8;
+      --brand-sky: #38bdf8;
+
+      --bg-app: #070d19;
+      --bg-surface: #0d172a;
+      --bg-surface-alt: #13223d;
+      --bg-hover: rgba(56, 189, 248, 0.1);
+      --border-subtle: rgba(148, 163, 184, 0.18);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --btn-primary-text: #061021;
+    }
+
+    [data-theme="light"] {
+      --brand-gold: #b47800;
+      --brand-blue: #1e40af;
+      --brand-sky: #0284c7;
+
+      --bg-app: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #e9eff8;
+      --bg-hover: rgba(2, 132, 199, 0.08);
+      --border-subtle: rgba(30, 64, 175, 0.16);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --btn-primary-text: #ffffff;
+    }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- BARRA SUPERIOR: Accesos directos a tipos de conversión -->
+  <header
+    class="sticky top-0 z-30 border-b backdrop-blur"
+    style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+  >
+    <div class="flex items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          id="sidebar-toggle"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center rounded-lg px-2.5 py-2 text-sm font-medium border"
+          style="border-color: var(--border-subtle); background-color: var(--bg-surface-alt);"
+          aria-label="Abrir menú lateral"
+        >
+          ☰
+        </button>
+
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="h-3 w-3 rounded-full bg-brand-gold shrink-0"></span>
+          <span class="font-bold tracking-tight text-sm sm:text-base truncate">
+            Mobile Football Games Kit Converter
+            <span class="text-brand-sky font-semibold">by Kits PLS Argentina</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Pestañas de modos de conversión (paso 1: elegir modo) -->
+      <nav
+        id="mode-tabs"
+        aria-label="Modos de conversión"
+        class="flex items-center gap-1.5 overflow-x-auto py-1 max-w-full"
+      ></nav>
+
+      <!-- Selector de tema claro / oscuro -->
+      <button
+        id="theme-toggle"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold border transition cursor-pointer"
+        style="border-color: var(--border-subtle); background-color: var(--bg-surface-alt); color: var(--text-main);"
+        title="Cambiar tema claro / oscuro"
+      >
+        <span id="theme-icon">☀️</span>
+        <span id="theme-label" class="hidden sm:inline">Tema claro</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: Barra lateral + Área de trabajo -->
+  <div class="flex-1 flex relative">
+
+    <!-- Overlay móvil para la barra lateral -->
+    <div
+      id="sidebar-backdrop"
+      class="fixed inset-0 z-30 bg-black/50 hidden lg:hidden"
+    ></div>
+
+    <!-- BARRA LATERAL: Redes sociales y Blog -->
+    <aside
+      id="social-sidebar"
+      class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 border-r transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col justify-between p-4"
+      style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+    >
+      <div class="space-y-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-brand-gold mb-3">
+            Canales y Comunidad
+          </p>
+
+          <ul class="space-y-1.5 text-sm">
+            <li>
+              <a
+                href="https://www.youtube.com/@kitsplsargentina"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition hover:bg-[var(--bg-hover)]"
+              >
+                <span class="text-brand-gold font-bold">▶</span>
+                <span>YouTube</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/kits.plsargentina/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition hover:bg-[var(--bg-hover)]"
+              >
+                <span class="text-brand-sky font-bold">◎</span>
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://x.com/byDante18"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition hover:bg-[var(--bg-hover)]"
+              >
+                <span class="text-brand-sky font-bold">𝕏</span>
+                <span>Twitter / X</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.facebook.com/profile.php?id=100063734421389&locale=es_LA"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-medium transition hover:bg-[var(--bg-hover)]"
+              >
+                <span class="text-brand-blue font-bold">f</span>
+                <span>Facebook</span>
+              </a>
+            </li>
+            <li class="pt-2 mt-2 border-t" style="border-color: var(--border-subtle);">
+              <a
+                href="https://kitsparaplsypksbykitsplsargentina.blogspot.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center gap-3 rounded-lg px-3 py-2.5 font-semibold text-brand-gold transition hover:bg-[var(--bg-hover)]"
+              >
+                <span>✦</span>
+                <span>Blog (Blogger)</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="rounded-xl p-3 text-xs border"
+        style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle); color: var(--text-muted);"
+      >
+        <p class="font-semibold text-brand-sky mb-1">Modo activo</p>
+        <p id="sidebar-mode-name" class="font-medium" style="color: var(--text-main);">—</p>
+      </div>
+    </aside>
+
+    <!-- ÁREA CENTRAL DE CONVERSIÓN -->
+    <main class="flex-1 p-4 sm:p-8 max-w-4xl mx-auto w-full space-y-6">
+      <section
+        class="rounded-2xl p-5 sm:p-7 border shadow-sm space-y-5"
+        style="background-color: var(--bg-surface); border-color: var(--border-subtle);"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span
+              id="mode-badge"
+              class="inline-block rounded-full px-3 py-1 text-xs font-bold bg-brand-blue/20 text-brand-sky border border-brand-sky/30 mb-2"
+            >
+              MODO
+            </span>
+            <h1 id="mode-title" class="text-xl sm:text-2xl font-bold">
+              Cargando conversor...
+            </h1>
+          </div>
+        </div>
+
+        <p id="mode-description" class="text-sm sm:text-base" style="color: var(--text-muted);">
+          Seleccioná un modo arriba y luego elegí el kit PNG para comenzar.
+        </p>
+
+        <!-- Aviso previo obligatorio a prueba de bobos -->
+        <div
+          id="photopea-mandatory-notice"
+          role="alert"
+          class="rounded-xl p-4 border text-sm space-y-1.5"
+          style="background-color: rgba(245, 183, 39, 0.12); border-color: var(--brand-gold);"
+        >
+          <p class="font-bold text-brand-gold">
+            ANTES DE CONVERTIR (OBLIGATORIO):
+          </p>
+          <ol class="list-decimal list-inside space-y-1" style="color: var(--text-main);">
+            <li>Tocá el botón <strong>"Mostrar Photopea"</strong> (abajo a la derecha).</li>
+            <li>En Photopea, cambiá el idioma a <strong>English</strong> (en el menú superior: <em>Más</em> → <em>Idioma</em> → <em>English</em>).</li>
+            <li>Recién después subí tu kit y tocá <strong>"Convertir Kit"</strong>.</li>
+          </ol>
+          <p class="text-xs font-medium pt-0.5" style="color: var(--text-muted);">
+            Si no hacés esto primero, las acciones no van a funcionar bien.
+          </p>
+        </div>
+
+        <!-- Paso 2A: Selector de archivo simple (modos de 1 sola imagen) -->
+        <div id="single-kit-input" class="space-y-2">
+          <label
+            for="kit-input"
+            class="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border-2 border-dashed p-4 cursor-pointer transition hover:border-brand-sky"
+            style="border-color: var(--border-subtle); background-color: var(--bg-surface-alt);"
+          >
+            <span class="text-sm font-medium">
+              Seleccionar kit PNG:
+              <strong id="file-label" class="text-brand-sky ml-1">Ningún archivo elegido</strong>
+            </span>
+            <span
+              class="rounded-lg px-3 py-1.5 text-xs font-bold bg-brand-blue text-white"
+            >
+              Examinar PNG
+            </span>
+          </label>
+          <input id="kit-input" type="file" accept="image/png" class="hidden" />
+        </div>
+
+        <!-- Paso 2B: Selector dual exclusivo para FIFA 16 -> Football League -->
+        <div id="fifa16-inputs" style="display: none;" class="space-y-3">
+          <!-- Primero: tren superior -->
+          <label
+            for="fifa-torso-input"
+            class="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border-2 border-dashed p-4 cursor-pointer transition hover:border-brand-sky"
+            style="border-color: var(--border-subtle); background-color: var(--bg-surface-alt);"
+          >
+            <span class="text-sm font-medium">
+              1. Tren superior (PNG):
+              <strong id="fifa-torso-label" class="text-brand-sky ml-1">Obligatorio primero</strong>
+            </span>
+            <span class="rounded-lg px-3 py-1.5 text-xs font-bold bg-brand-blue text-white">
+              Subir Torso
+            </span>
+          </label>
+          <input id="fifa-torso-input" type="file" accept="image/png" class="hidden" />
+
+          <!-- Segundo: tren inferior (habilitado solo tras subir el tren superior) -->
+          <label
+            id="fifa-shorts-dropzone"
+            for="fifa-shorts-input"
+            class="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border-2 border-dashed p-4 transition opacity-50 pointer-events-none"
+            style="border-color: var(--border-subtle); background-color: var(--bg-surface-alt);"
+          >
+            <span class="text-sm font-medium">
+              2. Tren inferior (PNG):
+              <strong id="fifa-shorts-label" class="ml-1" style="color: var(--text-muted);">
+                Primero cargá el tren superior
+              </strong>
+            </span>
+            <span class="rounded-lg px-3 py-1.5 text-xs font-bold bg-brand-blue text-white">
+              Subir Shorts
+            </span>
+          </label>
+          <input id="fifa-shorts-input" type="file" accept="image/png" disabled class="hidden" />
+        </div>
+
+        <!-- Botón principal y estado -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <button
+            id="convert-btn"
+            type="button"
+            disabled
+            class="rounded-xl px-6 py-3 font-bold text-sm sm:text-base bg-brand-gold transition disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer"
+            style="color: var(--btn-primary-text);"
+          >
+            Convertir Kit
+          </button>
+
+          <p id="status-text" class="text-sm font-medium" style="color: var(--text-muted);">
+            Inicializando...
+          </p>
+        </div>
+      </section>
+
+      <!-- Panel interactivo de colores de dorsales (solo modo PES 21 -> FTS 15) -->
+      <section
+        id="fts-dorsals-panel"
+        style="display: none; background-color: var(--bg-surface); border-color: var(--border-subtle);"
+        class="rounded-2xl p-5 sm:p-7 border space-y-4"
+      >
+        <div>
+          <h2 class="text-lg font-bold text-brand-gold">Color de Dorsales (FTS 15)</h2>
+          <p class="text-sm" style="color: var(--text-muted);">
+            Elegí el color para cada capa y la vista previa se actualizará automáticamente.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label
+            class="flex items-center justify-between gap-3 rounded-xl p-3.5 border cursor-pointer"
+            style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle);"
+          >
+            <span class="text-sm font-semibold">Dorsal camiseta</span>
+            <div class="flex items-center gap-2">
+              <span id="shirt-color-hex" class="text-xs font-mono text-brand-sky">#FFFFFF</span>
+              <input
+                id="dorsal-shirt-color"
+                type="color"
+                value="#ffffff"
+                class="h-9 w-12 rounded cursor-pointer bg-transparent border-0"
+              />
+            </div>
+          </label>
+
+          <label
+            class="flex items-center justify-between gap-3 rounded-xl p-3.5 border cursor-pointer"
+            style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle);"
+          >
+            <span class="text-sm font-semibold">Dorsal pantalones</span>
+            <div class="flex items-center gap-2">
+              <span id="shorts-color-hex" class="text-xs font-mono text-brand-sky">#FFFFFF</span>
+              <input
+                id="dorsal-shorts-color"
+                type="color"
+                value="#ffffff"
+                class="h-9 w-12 rounded cursor-pointer bg-transparent border-0"
+              />
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Panel interactivo de capas para Football League (PES 21 -> FL) -->
+      <section
+        id="fl-layers-panel"
+        style="display: none; background-color: var(--bg-surface); border-color: var(--border-subtle);"
+        class="rounded-2xl p-5 sm:p-7 border space-y-4"
+      >
+        <div>
+          <h2 class="text-lg font-bold text-brand-gold">Ajuste de Capas (Football League)</h2>
+          <p class="text-sm" style="color: var(--text-muted);">
+            Usá <strong>CuerpoCompleto</strong> si camiseta y pantalones comparten color, o activá <strong>Pantalón</strong> y <strong>Torso</strong> para ajustar por separado.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- CuerpoCompleto -->
+          <div
+            class="rounded-xl p-4 border space-y-3"
+            style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle);"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">CuerpoCompleto</span>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                <input id="fl-cuerpo-visible" type="checkbox" checked class="accent-sky-400" />
+                <span>Visible</span>
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+                <input id="fl-cuerpo-paint" type="checkbox" class="accent-sky-400" />
+                <span>Pintar color</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <span id="fl-cuerpo-hex" class="text-xs font-mono text-brand-sky">#FF0000</span>
+                <input
+                  id="fl-cuerpo-color"
+                  type="color"
+                  value="#ff0000"
+                  class="h-8 w-11 rounded cursor-pointer bg-transparent border-0"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Pantalón -->
+          <div
+            class="rounded-xl p-4 border space-y-3"
+            style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle);"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">Pantalón</span>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                <input id="fl-pantalon-visible" type="checkbox" class="accent-sky-400" />
+                <span>Activar capa</span>
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+                <input id="fl-pantalon-paint" type="checkbox" class="accent-sky-400" />
+                <span>Pintar color</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <span id="fl-pantalon-hex" class="text-xs font-mono text-brand-sky">#FF0000</span>
+                <input
+                  id="fl-pantalon-color"
+                  type="color"
+                  value="#ff0000"
+                  class="h-8 w-11 rounded cursor-pointer bg-transparent border-0"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Torso -->
+          <div
+            class="rounded-xl p-4 border space-y-3"
+            style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle);"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold">Torso</span>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer">
+                <input id="fl-torso-visible" type="checkbox" class="accent-sky-400" />
+                <span>Activar capa</span>
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">
+                <input id="fl-torso-paint" type="checkbox" class="accent-sky-400" />
+                <span>Pintar color</span>
+              </label>
+              <div class="flex items-center gap-2">
+                <span id="fl-torso-hex" class="text-xs font-mono text-brand-sky">#FF0000</span>
+                <input
+                  id="fl-torso-color"
+                  type="color"
+                  value="#ff0000"
+                  class="h-8 w-11 rounded cursor-pointer bg-transparent border-0"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            id="fl-apply-layers-btn"
+            type="button"
+            class="rounded-xl px-5 py-2.5 text-sm font-bold bg-brand-sky text-slate-950 hover:opacity-90 transition cursor-pointer"
+          >
+            Aplicar cambios de capas
+          </button>
+        </div>
+      </section>
+
+      <!-- Vista previa y descarga -->
+      <section
+        id="preview-box"
+        style="display: none; background-color: var(--bg-surface); border-color: var(--border-subtle);"
+        class="rounded-2xl p-5 sm:p-7 border space-y-4"
+      >
+        <h2 class="text-lg font-bold text-brand-gold">Resultado listo</h2>
+        <div
+          class="rounded-xl p-3 flex items-center justify-center border"
+          style="background-color: var(--bg-surface-alt); border-color: var(--border-subtle);"
+        >
+          <img
+            id="preview-img"
+            alt="Vista previa del kit convertido"
+            class="max-h-96 w-auto object-contain rounded-lg"
+          />
+        </div>
+        <a
+          id="download-link"
+          style="display: none;"
+          class="inline-flex items-center justify-center rounded-xl px-5 py-3 text-sm font-bold bg-brand-sky text-slate-950 hover:opacity-90 transition"
+        >
+          Descargar Kit Convertido
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <!-- Botón flotante para inspeccionar Photopea momentáneamente -->
+  <button
+    id="toggle-pp-frame-btn"
+    type="button"
+    class="fixed bottom-4 right-4 z-50 rounded-xl px-3.5 py-2 text-xs font-bold bg-brand-blue text-white shadow-lg cursor-pointer"
+  >
+    Mostrar Photopea
+  </button>
+
+  <!-- Iframe de Photopea (oculto por defecto con Tailwind) -->
+  <iframe
+    id="pp-frame"
+    src="https://www.photopea.com/#"
+    title="Photopea Engine"
+    class="fixed bottom-16 right-4 z-50 w-0 h-0 opacity-0 pointer-events-none rounded-2xl border-2 border-brand-sky shadow-2xl transition-all duration-200"
+  ></iframe>
+
+  <script src="./modes.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
